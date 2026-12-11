@@ -1,0 +1,11 @@
+{
+  "name": "hft-course-book",
+  "private": true,
+  "description": "Builds the course PDF and web page (see book/build.py)",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.0.20",
+    "@fontsource/spectral": "5.0.13",
+    "@fontsource/inter": "5.0.18",
+    "katex": "0.16.11"
+  }
+}
