@@ -41,7 +41,7 @@ Two rules:
 
 - $Q$: transitions between states **without** a mid change;
 - $T$: transitions **with** a mid change, and $K$: the size of that change;
-- the first adjustment is $g_1 = (\mathbf 1-Q)^{-1}R K$, where $R$ collects the probabilities of a mid change from each state; the later ones follow from $B=(\mathbf 1-Q)^{-1}T$ via $g_{n+1} = Bg_n$;
+- the first adjustment is $g_1 = (\mathbf 1-Q)^{-1}R K$, where $R\$ collects the probabilities of a mid change from each state; the later ones follow from $B=(\mathbf 1-Q)^{-1}T$ via $g_{n+1} = Bg_n$;
 - $P_{\text{micro}} = M + \sum_{i\ge1} g_i(I,S)$.
 
 Symmetrizing the data (adding the mirror image of every observation) ensures the estimate is unbiased. The resulting micro-price is a martingale by construction and is empirically less noisy than the weighted mid. Implementing it is Lab 9.2.
@@ -129,6 +129,8 @@ These signals are real in the simulator. But the Module 8 results showed that on
 
 ---
 
+![Book and flow signals in `hftlab`. Left: queue imbalance predicts the next second's move. Right: order flow imbalance explains the contemporaneous move linearly.](figures/fig09_signals.svg)
+
 ## Problem set 9
 
 1. **Micro-price, toy version.** Imbalance takes two values, high (H) and low (L), and the spread is always 1 tick. From H, the next event is: mid +½ tick w.p. 0.3, mid −½ w.p. 0.1, move to L without mid change w.p. 0.2, stay in H w.p. 0.4. Make L the mirror image. Compute $g_1(H)$ and the micro-price adjustment $\sum_i g_i(H)$.
@@ -139,6 +141,8 @@ These signals are real in the simulator. But the Module 8 results showed that on
 6. ★ **Value of information for a market maker.** In a Glosten–Milgrom-style model, a market maker can buy a signal that reduces the fraction of trades that are informed *relative to it* from $\mu$ to $\mu'$. Compute the increase in expected profit per trade at a fixed spread, and the maximum fee worth paying for the signal per trade.
 
 ## Lab 9
+
+**Notebook:** [`notebooks/09_signals.ipynb`](../notebooks/09_signals.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. Run `python scripts/lab_signals.py`. Then add **multi-level OFI** (levels 1–3; you'll need to record deeper book snapshots in `sim._sample`) and compare $R^2$.
 2. **Stoikov micro-price.** Implement the Markov-chain estimator with 5 imbalance buckets and the spread in {1, 2} ticks, on `hftlab` data (or on your recorded WIN data). Compare the 1-second-ahead mean squared error of mid, weighted mid and micro-price.

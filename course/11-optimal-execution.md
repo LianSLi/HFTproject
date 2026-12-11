@@ -54,6 +54,8 @@ $$\boxed{\,x(t) = X\,\frac{\sinh(\kappa(T-t))}{\sinh(\kappa T)},\qquad \kappa = 
 
 (cost in ticks × contracts.)
 
+![Almgren–Chriss: optimal liquidation schedules for increasing risk aversion λ (left) and the efficient frontier of expected cost against risk (right).](figures/fig11_execution.svg)
+
 ## 11.3 Variants
 
 - **VWAP**: trade in proportion to the expected intraday volume curve (U-shaped), so your participation stays constant. It's the most common institutional benchmark.
@@ -78,6 +80,8 @@ $$\boxed{\,x(t) = X\,\frac{\sinh(\kappa(T-t))}{\sinh(\kappa T)},\qquad \kappa = 
 5. ★ **Limit vs market.** You must buy 1 contract within $T$. A resting bid at the best is filled at rate $\mu$; at $T$ you buy with a market order paying 1 tick more. The mid is a martingale. What is the expected saving of posting first, versus buying immediately? How does adverse selection (fills happen more when the price is falling) change the answer?
 
 ## Lab 11
+
+**Notebook:** [`notebooks/11_execution.ipynb`](../notebooks/11_execution.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. Run `python scripts/lab_execution.py`, add the efficient frontier plot, and mark the TWAP point.
 2. In `hftlab`, replace the end-of-session market-order flatten with a schedule: start skewing quotes at $T-120$ s using a target inventory that decreases linearly to 0, and cross the spread only in the last 10 s. Compare flattening costs.

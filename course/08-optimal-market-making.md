@@ -90,6 +90,8 @@ $$c_1 = \frac1\gamma\ln\!\Big(1+\frac\gamma k\Big),\qquad c_2 = \sqrt{\frac{\gam
 
 So: **half-spread** $= c_1 + \tfrac12\sigma c_2$, and **skew** per unit of inventory $= \sigma c_2$. Both are explicit in the four parameters $(\sigma, A, k, \gamma)$.
 
+![GLFT quotes around fair value as a function of inventory, with the parameters calibrated in §8.6. A higher risk aversion γ widens the spread and skews harder.](figures/fig08_quotes.svg)
+
 ## 8.5 Extensions that matter in practice
 
 **(a) A drift / alpha signal.** If you believe the mid drifts at rate $\mu$ over your horizon (Module 9 builds such signals), the stationary approximation becomes
@@ -124,11 +126,13 @@ where $h$ solves a system of ODEs that again linearizes by an exponential change
 
 giving $\sigma=0.834$, $A=0.544$/s, $k=1.33$/tick. Notice the **cliff** between 0.5 and 1.0. In a large-tick market almost all market orders stop at the best level, so the exponential fit is poor. This is a real feature of WIN-like contracts. It's one reason practitioners model "join vs. behind" directly instead of a continuous $\delta$.
 
+![Calibrating the fill intensity λ(δ) = A e^(−kδ) on `hftlab` data. The exponential is only a rough fit: the first level fills far more often than the others.](figures/fig08_intensity.svg)
+
 ## 8.7 Results in `hftlab` and what they teach
 
-From `results/experiments.md` (24 sessions of 30 minutes per row; 1 tick = R$1; fees R$0.25/contract/side; one-way latency 0.5 ms):
+From `results/experiments.md` (24 sessions of 30 minutes per row; 1 tick = R\$1; fees R\$0.25/contract/side; one-way latency 0.5 ms):
 
-| strategy | net R$/session | % sessions > 0 | contracts | capture (ticks) | markout 1 s | avg \|inv\| |
+| strategy | net R\$/session | % sessions > 0 | contracts | capture (ticks) | markout 1 s | avg \|inv\| |
 |---|---|---|---|---|---|---|
 | join_best | −303.5 ± 14.0 | 0% | 761 | +0.52 | −0.02 | 2.5 |
 | GLFT γ=0.05, fair = mid | −118.7 ± 12.0 | 4% | 86 | +1.07 | −1.10 | 0.9 |
@@ -150,6 +154,8 @@ The general lesson, true far beyond this simulator: **market-making P&L = (how w
 
 ---
 
+![Strategy comparison from `results/experiments.md` (24 simulated sessions each, fees R\$0.25 per contract per side).](figures/fig08_strategies.svg)
+
 ## Problem set 8
 
 1. **First-order condition.** Reproduce §8.2 and show that the maximizing $\varepsilon$ is unique. Compute $c_1$ for $k=1.33$ and $\gamma\in\{0.01, 0.05, 0.5, 5\}$, and verify that $c_1\to 1/k$ as $\gamma\to0$.
@@ -162,6 +168,8 @@ The general lesson, true far beyond this simulator: **market-making P&L = (how w
 8. ★ **Fees.** Add a fee $f$ per fill (paid by the market maker) to the A–S model. Show that the optimal markup becomes $f + \frac1\gamma\ln(1+\gamma/k)$. How does this interact with the 1-tick spread of WIN when $f=0.25$ tick?
 
 ## Lab 8
+
+**Notebook:** [`notebooks/08_market_making.ipynb`](../notebooks/08_market_making.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. Run `python scripts/run_experiments.py --quick` and reproduce the qualitative pattern of the table above.
 2. **Exact GLFT.** Implement the finite-horizon GLFT solution with `scipy.linalg.expm` for $Q=5$ and plot $\delta^b(t,q)$ for several $q$ as $t$ goes from 0 to $T$. Check that the quotes converge to the stationary closed form far from $T$.

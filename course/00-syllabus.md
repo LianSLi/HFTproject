@@ -109,9 +109,13 @@ hftlab/signals.py     imbalance, weighted mid / micro-price, OFI
 hftlab/calibrate.py   estimate sigma, A, k
 hftlab/brazil.py      WIN/WDO/IND/DOL specs, B3 fee model, day-trade tax
 hftlab/experiment.py  multi-session evaluation and summary statistics
-scripts/              one script per lab, plus mt5_recorder.py for real data
+notebooks/            the labs as Jupyter notebooks: theory recap, code, plots, exercises
+cpp/                  the order book in C++, benchmarked against the Python one
+scripts/              the labs as plain scripts, plus mt5_recorder.py for real data
 tests/                unit tests (python -m pytest -q)
 results/              outputs of the experiment scripts
 ```
+
+Do the labs in the **notebooks** (`jupyter lab notebooks/`, or open them in VS Code): you see code, results and explanations together, and you can change a parameter and re-run one cell. Python is the right language for all of this course's work; Module 13 explains, with a measurement, when C++ becomes necessary.
 
 The simulator is **not** calibrated to real B3 data. It is designed so the mechanisms are visible and the conclusions are qualitatively right. Module 12 explains what changes on real data, and the capstone moves you onto real data.

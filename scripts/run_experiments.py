@@ -88,7 +88,8 @@ def main() -> None:
     out.append(f"_Runtime: {time.time() - t0:.0f}s._")
     (ROOT / "results").mkdir(exist_ok=True)
     path = ROOT / "results" / "experiments.md"
-    path.write_text("\n".join(out), encoding="utf-8")
+    # escape R$ so markdown renderers do not read "$...$" as math
+    path.write_text("\n".join(out).replace("R$", "R\\$"), encoding="utf-8")
     print("\n".join(out))
     print(f"\nwritten to {path}")
 

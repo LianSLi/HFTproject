@@ -51,7 +51,7 @@ What investors pay in spread exactly covers the provider's expected losses to sn
 
 In the simulator, snipers react $0.8$ ms $+\ \text{Exp}(\text{mean } 1.5\text{ ms})$ after the lead price moves. The GLFT market maker uses the lead price as fair value. Only its latency changes (one way; round trip is twice this):
 
-| one-way latency | net R$/session | % sessions > 0 | markout 1 s (ticks) |
+| one-way latency | net R\$/session | % sessions > 0 | markout 1 s (ticks) |
 |---|---|---|---|
 | 0.05 ms | +25.2 ± 5.7 | 79% | +0.79 |
 | 0.25 ms | +20.4 ± 3.9 | 83% | +0.79 |
@@ -64,6 +64,8 @@ In the simulator, snipers react $0.8$ ms $+\ \text{Exp}(\text{mean } 1.5\text{ m
 Read it with the race model. While your round trip (2 × one-way) is shorter than the snipers' reaction, you win most races: markouts stay strongly positive. Once you're slower than the snipers, the same information arrives too late to protect your quotes. Your markouts collapse, and fees turn the strategy negative. At 20 ms (a good retail setup), **the information edge is worth nothing**. Below ~0.5 ms, further speed gains don't show up in this simulator because the snipers' minimum delay is 0.8 ms. In the real world the competition is not fixed, so that plateau keeps moving.
 
 **The lesson for you, concretely:** a market-making strategy whose edge is reacting to public information is only viable if you are among the fastest to react. From a home connection or a broker's retail platform you aren't.
+
+![The latency sweep: the same strategy with the same information, at different latencies (24 sessions per point, mean ± standard error).](figures/fig10_latency.svg)
 
 ## 10.4 Where races and arbitrages happen on B3
 
@@ -102,11 +104,13 @@ Trade when $X$ is far from $\theta$; exit when it reverts. CJP ch. 11 derives op
 1. **BCS spread.** Let $|J|\sim\text{Exp}(\text{mean } m)$. Show that $\mathbb{E}[(|J|-s/2)^+] = m\,e^{-s/(2m)}$ and write the equation for $s$. Solve numerically for $\lambda_I=1$/s, $\lambda_J = 1/30$ per s, $m=2$ ticks, $N\in\{2,5,20\}$.
 2. **Race probability.** Your cancel takes $L_c$ (deterministic). A sniper's order takes $L_s = a + E$ with $E\sim\text{Exp}(\text{mean } b)$. Compute $\mathbb{P}(\text{you win})$ for $L_c = 1$ ms, $a=0.8$ ms, $b=1.5$ ms (`hftlab`'s values), and for $L_c=2$ ms. With $N$ independent snipers, what is the probability you beat all of them?
 3. **Physics.** Compute the minimum one-way latency Chicago → São Paulo through fiber, using a route length of 9,000 km and $2\times10^8$ m/s. What would it be in a straight line in vacuum? Why can't microwave links (used between Chicago and New York) cover this route?
-4. **IND/WIN parity.** IND bid/ask = 130,000/130,005 with 3/3 contracts; WIN bid/ask = 130,010/130,015 with 500/500. Fees: R$0.25/side per WIN, R$1.25/side per IND (assume). Is there an arbitrage? Size it in contracts and R$ (remember the 5:1 contract ratio).
+4. **IND/WIN parity.** IND bid/ask = 130,000/130,005 with 3/3 contracts; WIN bid/ask = 130,010/130,015 with 500/500. Fees: R\$0.25/side per WIN, R\$1.25/side per IND (assume). Is there an arbitrage? Size it in contracts and R\$ (remember the 5:1 contract ratio).
 5. **OU.** A spread mean-reverts with half-life 30 s and stationary standard deviation 1.5 ticks. Round-trip costs on both legs total 1.2 ticks. Discuss whether entry bands at ±2σ can be profitable, and how you would check.
 6. ★ **Value of speed.** Using Problem 2 with $N=3$ snipers, compute the expected loss per jump for a market maker at latencies 0.2, 1, 2 and 5 ms, given that being sniped costs on average 1.5 ticks. Relate the result to the latency sweep in §10.3.
 
 ## Lab 10
+
+**Notebook:** [`notebooks/10_latency.ipynb`](../notebooks/10_latency.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. Reproduce the latency sweep (`scripts/run_experiments.py`, section 3). Then make the snipers faster (`MarketParams(sniper_base_latency=0.0002, sniper_jitter=0.0003)`) and repeat. Where is the break-even latency now?
 2. **Two-instrument simulator.** Extend `hftlab` with a second book for a "big" contract (5× size) sharing the fundamental, and implement a strategy that quotes WIN using the IND book as its lead signal. Measure the lead–lag between the two books.

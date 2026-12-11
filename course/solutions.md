@@ -6,13 +6,13 @@ Numerical answers were computed with code (see the problem's lab or `hftlab`). T
 
 ## Module 2
 
-**2.1 Cost of carry.** $F = 130{,}000\times1.12^{40/252} = 132{,}359.7$. Basis ≈ 2,360 points = R$471.94 per WIN contract (×0.20).
+**2.1 Cost of carry.** $F = 130{,}000\times1.12^{40/252} = 132{,}359.7$. Basis ≈ 2,360 points = R\$471.94 per WIN contract (×0.20).
 
-**2.3 Daily settlement.** Mon: (5,520.0 − 5,500.0) × 10 = +R$200. Tue: (5,490.5 − 5,520.0) × 10 = −R$295. Wed: (5,505.0 − 5,490.5) × 10 = +R$145. Total +R$50 = (5,505 − 5,500) × 10. ✓
+**2.3 Daily settlement.** Mon: (5,520.0 − 5,500.0) × 10 = +R\$200. Tue: (5,490.5 − 5,520.0) × 10 = −R\$295. Wed: (5,505.0 − 5,490.5) × 10 = +R\$145. Total +R\$50 = (5,505 − 5,500) × 10. ✓
 
-**2.4 Leverage.** Daily P&L sd = 10 × R$26,000 × 1.2% = R$3,120. P(loss > R$2,000) = P(Z > 0.641) ≈ **26%** per day. With this much leverage, one bad day in four wipes out the margin.
+**2.4 Leverage.** Daily P&L sd = 10 × R\$26,000 × 1.2% = R\$3,120. P(loss > R\$2,000) = P(Z > 0.641) ≈ **26%** per day. With this much leverage, one bad day in four wipes out the margin.
 
-**2.5 Spread cost.** Each round trip costs 1 tick (R$1) + R$0.50 fees = R$1.50. That's 20 × 1.50 × 21 = **R$630/month**. The trader needs a gross edge of 1.5 ticks per round trip (mid-to-mid) to break even.
+**2.5 Spread cost.** Each round trip costs 1 tick (R\$1) + R\$0.50 fees = R\$1.50. That's 20 × 1.50 × 21 = **R\$630/month**. The trader needs a gross edge of 1.5 ticks per round trip (mid-to-mid) to break even.
 
 **2.7 Roll.** $\Delta p_t = \Delta m_t + \frac s2(\varepsilon_t-\varepsilon_{t-1})$. The covariance of consecutive changes comes only from the shared $\varepsilon_{t-1}$: $\mathrm{Cov} = \frac{s^2}{4}\mathrm{Cov}(\varepsilon_t-\varepsilon_{t-1},\varepsilon_{t-1}-\varepsilon_{t-2}) = -\frac{s^2}{4}\mathrm{Var}(\varepsilon) = -\frac{s^2}{4}$.
 
@@ -47,7 +47,7 @@ $v(t) = \frac1k\ln\!\big(e^{-k\kappa} + \frac Ae (T-t)\big)$ and $\delta^*(t) = 
 
 **5.1.** γσ²τ = 0.1 × 0.36 × 30 = 1.08 ticks. r = s − 1.08q: for q = −3, 0, 3 that is s + 3.24, s, s − 3.24. Reservation bid/ask: $s - 0.54(2q\pm1)$. For q = 0: s ∓ 0.54. For q = 3: bid s − 3.78, ask s − 2.70.
 
-**5.3.** Impact ≈ 0.8 × 1.2% × √0.02 = 0.136% ≈ **176 points ≈ R$35 per WIN contract**. Doubling the order multiplies per-contract impact by √2 and total cost by $2^{3/2}\approx2.8$.
+**5.3.** Impact ≈ 0.8 × 1.2% × √0.02 = 0.136% ≈ **176 points ≈ R\$35 per WIN contract**. Doubling the order multiplies per-contract impact by √2 and total cost by $2^{3/2}\approx2.8$.
 
 **5.6.** Roughly, the 200 contracts ahead are consumed by 4/s of market orders plus the share of cancellations that happen ahead of you (~1/s on average): around 40 s. Misleading because (i) the price will often move before then, and (ii) the fill, when it comes, is likely when the whole queue is being wiped out, i.e. adverse.
 
@@ -93,7 +93,7 @@ With τ = 30 s, A–S quotes about 1.8 ticks from fair value on each side, which
 
 **10.3.** 9,000 km / (2×10⁵ km/s) = **45 ms** one way (~90 ms round trip). Straight line in vacuum (~8,400 km): ~28 ms. Microwave needs line-of-sight towers every ~50–100 km and can't cross an ocean.
 
-**10.4.** Buy 1 IND at 130,005 and sell 5 WIN at 130,010: both legs are R$1 per point, so 5 points are locked in, R$5. Fees to open: 1.25 + 5 × 0.25 = R$2.50, and the same to close, so **≈ R$0 net**. Size is limited by IND's 3 contracts. Fees and tiny size make the apparent arbitrage worthless for a small trader. A low-fee participant (volume tiers) would take it.
+**10.4.** Buy 1 IND at 130,005 and sell 5 WIN at 130,010: both legs are R\$1 per point, so 5 points are locked in, R\$5. Fees to open: 1.25 + 5 × 0.25 = R\$2.50, and the same to close, so **≈ R\$0 net**. Size is limited by IND's 3 contracts. Fees and tiny size make the apparent arbitrage worthless for a small trader. A low-fee participant (volume tiers) would take it.
 
 **10.6.** With 3 snipers, $P(\text{beat all}) = P^3$: 1.0 at 0.2 ms, 0.67 at 1 ms, 0.09 at 2 ms, ~0 at 5 ms. Expected loss per jump: 0, 0.50, 1.36, 1.5 ticks. That is the latency sweep's shape: a cliff between 1 and 3 ms.
 
@@ -115,12 +115,12 @@ With τ = 30 s, A–S quotes about 1.8 ticks from fair value on each side, which
 
 ## Module 14
 
-**14.1.** f* = 0.0005/0.004² = **31** times capital. Half-Kelly ≈ 15. For R$100,000 that's ~R$1.5M of notional, about 60 WIN contracts. Kelly takes your estimate of μ at face value. A 50% error in μ makes this disastrous, which is why fractional Kelly *and* hard loss limits are used.
+**14.1.** f* = 0.0005/0.004² = **31** times capital. Half-Kelly ≈ 15. For R\$100,000 that's ~R\$1.5M of notional, about 60 WIN contracts. Kelly takes your estimate of μ at face value. A 50% error in μ makes this disastrous, which is why fractional Kelly *and* hard loss limits are used.
 
-**14.2.** $e^{-2\mu D/\sigma^2}$: D = R$5,000 → $e^{-2}$ = 13.5%; D = R$10,000 → $e^{-4}$ = 1.8%. A stop at around R$8,000–10,000 would rarely trigger for a strategy that truly works, and would trigger quickly if μ were really 0.
+**14.2.** $e^{-2\mu D/\sigma^2}$: D = R\$5,000 → $e^{-2}$ = 13.5%; D = R\$10,000 → $e^{-4}$ = 1.8%. A stop at around R\$8,000–10,000 would rarely trigger for a strategy that truly works, and would trigger quickly if μ were really 0.
 
 ## Module 15
 
-**15.1.** IRRF = 1% × (300 + 80 + 900 + 120) = R$14. Month net = R$700; loss used R$400; base R$300; tax R$60; DARF = 60 − 14 = **R$46**; loss carried out R$0.
+**15.1.** IRRF = 1% × (300 + 80 + 900 + 120) = R\$14. Month net = R\$700; loss used R\$400; base R\$300; tax R\$60; DARF = 60 − 14 = **R\$46**; loss carried out R\$0.
 
-**15.2.** Net edge = 0.7 − 0.5 = 0.2 ticks = R$0.20 per round trip. R$5,000 after tax needs R$6,250 pre-tax, about R$298/day, or **~1,490 round trips per day**. That is almost certainly beyond the capacity of a 0.2-tick edge.
+**15.2.** Net edge = 0.7 − 0.5 = 0.2 ticks = R\$0.20 per round trip. R\$5,000 after tax needs R\$6,250 pre-tax, about R\$298/day, or **~1,490 round trips per day**. That is almost certainly beyond the capacity of a 0.2-tick edge.

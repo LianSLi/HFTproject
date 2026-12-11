@@ -55,6 +55,8 @@ $$\boxed{\,a - b = \mu\,(V_H - V_L)\,}$$
 
 **HFT reading.** Replace "informed trader" by "a trader who saw the S&P futures move 2 ms ago" and "market maker" by "you, with a quote resting in WIN". Short-lived public information, held for a few milliseconds by the fastest participants, works exactly like private information in Glosten–Milgrom.
 
+![Glosten–Milgrom. Left: the spread is proportional to the share of informed traders. Right: on one simulated path the quotes learn the true value and the spread narrows.](figures/fig04_glosten_milgrom.svg)
+
 ## 4.3 The Kyle model (one period)
 
 **Setup.** Value $v\sim N(p_0,\Sigma_0)$. An insider who knows $v$ submits market order $x$. Noise traders submit $u\sim N(0,\sigma_u^2)$ independent of $v$. A competitive market maker sees only the total flow $y = x+u$ and sets $p = \mathbb{E}[v\mid y]$.
@@ -126,6 +128,8 @@ where $\alpha$ is the probability of an information event, $\mu$ the informed ar
 8. ★ **Toxic flow and quote width.** In a GM-style model, a fraction $\mu$ of trades come from snipers who trade only when your quote is stale by more than $\epsilon$. The rest is noise. Your quote becomes stale with probability $p_s$ per event, and your cancellation latency determines $p_s$. Write the market maker's expected profit per trade as a function of the half-spread and $p_s$, and find the minimum half-spread for non-negative profit.
 
 ## Lab 4
+
+**Notebook:** [`notebooks/04_glosten_milgrom.ipynb`](../notebooks/04_glosten_milgrom.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. Run `python scripts/lab_glosten_milgrom.py`. Confirm that (a) the spread equals $\mu(V_H-V_L)$ at $\pi=\tfrac12$; (b) it narrows with learning; (c) total market-maker P&L ≈ 0, with losses to the informed balanced by gains from noise traders.
 2. Modify the script so the market maker charges an extra fee $f$ on each side and show that noise traders' losses grow by exactly $f$ per trade.

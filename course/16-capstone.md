@@ -59,6 +59,8 @@ Tracks A and B include C as a by-product. Pick A if you want to stay on B3. Pick
 - Revisit infrastructure only if the latency sweep on your own strategy (backtest with lower latency) shows the gain exceeds the cost (Module 13, §13.4).
 - Set up proper accounting and taxes (Module 15) and consider a company structure with professional advice.
 
+![The capstone as a funnel of phases and pre-registered gates.](figures/fig16_gates.svg)
+
 ## 16.4 Business arithmetic worksheet
 
 Fill this in before Phase 3 and again before Phase 4:

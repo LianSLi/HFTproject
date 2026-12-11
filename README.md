@@ -6,14 +6,14 @@ A self-contained **graduate-level course** plus a **working laboratory** (`hftla
 
 ## Start here
 
-1. Read the **[syllabus](course/00-syllabus.md)**.
+1. **Read the book: [`book/HFT-course.pdf`](book/HFT-course.pdf)**. It holds all 16 modules, 21 figures, typeset math, solutions and the literature list, as a print-quality PDF. The same text is in `course/` as markdown.
 2. Install and run the lab:
    ```bash
-   python -m pip install numpy pytest
-   python -m pytest -q                        # 15 tests
-   python scripts/run_experiments.py --quick  # strategy comparison (~1-2 min)
+   python -m pip install -r requirements.txt  # numpy, matplotlib, jupyter, pytest
+   python -m pytest -q                         # 15 tests
+   jupyter lab notebooks/                      # the labs, as notebooks
    ```
-3. Work through the modules in order: notes → readings → problem set → lab.
+3. Work through the modules in order: notes → readings → problem set → **notebook**.
 
 ## Course map
 
@@ -26,15 +26,15 @@ A self-contained **graduate-level course** plus a **working laboratory** (`hftla
 | V. Brazil & money | [15 Regulation, costs, taxes](course/15-brazil.md) · [16 Capstone & paths to money](course/16-capstone.md) |
 | Extras | [Solutions](course/solutions.md) · [Annotated literature (incl. Jane Street & other firm material)](LITERATURE.md) · [Experiment results](results/experiments.md) |
 
-## What the experiments show (simulated market, 1 tick = R$1, WIN-like)
+## What the experiments show (simulated market, 1 tick = R\$1, WIN-like)
 
 | Finding | Evidence |
 |---|---|
-| Naive "join the best bid/ask" loses in every session, despite earning the spread on every fill | −R$303/session; adverse selection exactly cancels spread capture (M5, M8) |
+| Naive "join the best bid/ask" loses in every session, despite earning the spread on every fill | −R\$303/session; adverse selection exactly cancels spread capture (M5, M8) |
 | Avellaneda–Stoikov / GLFT inventory control alone still loses | fills adversely selected, 1 s markout ≈ −1 tick (M8) |
-| The same model with a **lead-market fair value** and **fast** reaction is profitable | +R$24/session, positive in 92% of sessions (M8, M9) |
+| The same model with a **lead-market fair value** and **fast** reaction is profitable | +R\$24/session, positive in 92% of sessions (M8, M9) |
 | That edge vanishes with latency | profitable at ≤1 ms one-way; break-even ~2.5 ms; losing at 20 ms (M10, M13) |
-| A naive "touch = fill" backtest flips the sign | +R$213 naive vs −R$312 true, same market and strategy (M12) |
+| A naive "touch = fill" backtest flips the sign | +R\$213 naive vs −R\$312 true, same market and strategy (M12) |
 | B3 fees for a small trader ≈ half the WIN spread per round trip | fee sweep (M15) |
 | Volatile strategies can pay tax in losing years | day-trade tax lab (M15) |
 
@@ -43,7 +43,10 @@ The simulator is **not calibrated to real B3 data**. It is built to make mechani
 ## Repository layout
 
 ```
+book/HFT-course.pdf  the whole course as a book (cover, contents, figures, math)
 course/           16 modules + syllabus + solutions (lecture notes, readings, problem sets, labs)
+course/figures/   the 21 figures (made by scripts/make_figures.py)
+notebooks/        the labs as executed Jupyter notebooks (theory recap, code, plots, exercises)
 LITERATURE.md     annotated bibliography
 hftlab/           the laboratory
   lob.py            price-time priority order book (matching engine)
@@ -54,12 +57,33 @@ hftlab/           the laboratory
   calibrate.py      sigma, A, k estimation
   brazil.py         WIN/WDO/IND/DOL specs, B3 fee model, day-trade tax (20%, IRRF 1%, DARF 6015)
   experiment.py     multi-session evaluation
-scripts/          one script per lab (+ mt5_recorder.py to record real B3 data on Windows)
+  plotstyle.py      shared plot style
+cpp/              the same order book in C++ + a benchmark against the Python one (Module 13)
+scripts/          the labs as plain scripts, figure and notebook builders, mt5_recorder.py (Windows)
+book/             builds the PDF and web version (pandoc + KaTeX + Chromium)
 tests/            unit tests
 results/          experiment outputs
 ```
 
 ## Labs
+
+Each lab is a Jupyter notebook in `notebooks/` (already executed, so you can read the results on GitHub before running anything):
+
+| Notebook | Module | What you do |
+|---|---|---|
+| `00_getting_started` | 2, 6 | build an order book by hand, walk the book, queue position, a simulated session |
+| `04_glosten_milgrom` | 4 | spread = μ(V_H − V_L), learning, the zero-profit transfer |
+| `05_pnl_decomposition` | 5, 8 | P&L = spread capture + adverse selection + inventory − fees |
+| `07_queue_model` | 7 | queue imbalance vs (2/π)·arctan(x/y) |
+| `08_market_making` | 8 | calibrate σ, A, k; GLFT quotes; run market makers |
+| `09_signals` | 9 | imbalance, OFI, lead–lag |
+| `10_latency` | 10, 13 | what a millisecond is worth |
+| `11_execution` | 11 | Almgren–Chriss schedules and frontier |
+| `12_backtest_bias` | 12 | naive vs realistic backtest |
+| `13_python_vs_cpp` | 13 | the same order book in Python and C++: identical results, ~40× speed gap |
+| `15_costs_and_taxes` | 15 | B3 fees and the monthly day-trade tax |
+
+The same experiments as command-line scripts:
 
 | Script | Module | What it shows |
 |---|---|---|
@@ -72,6 +96,19 @@ results/          experiment outputs
 | `scripts/lab_backtest_bias.py` | 12 | naive vs true backtest |
 | `scripts/lab_tax.py` | 15 | fees and day-trade tax over a year |
 | `scripts/mt5_recorder.py` | 6, 16 | record WIN/WDO book + trades via MetaTrader 5 (Windows; untested here) |
+
+## Python or C++?
+
+Python for research, backtesting and everything in this course; C++ (or Rust/FPGA) for the hot path of a colocated system. `cpp/` measures the gap on the same order book (about 30 ns vs 1.1 µs per operation, identical results). From home or a VPS your round trip to B3 is milliseconds, so that gap does not matter yet. See Module 13.
+
+## Rebuilding the book, figures and notebooks
+
+```bash
+python scripts/make_figures.py        # course/figures/*.svg
+python scripts/build_notebooks.py     # notebooks/*.ipynb (executes them)
+cd book && npm install && cd ..       # KaTeX + fonts, once (needs node and pandoc)
+python book/build.py                  # book/HFT-course.pdf and book/build/web/
+```
 
 ## Disclaimer
 

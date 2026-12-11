@@ -69,6 +69,8 @@ You can't send orders to B3 directly as an individual. You always trade *through
 
 **Makers and takers.** The resting order in a trade is the *maker* (liquidity provider). The incoming order is the *taker* (liquidity demander), also called the *aggressor*. Some exchanges charge makers and takers differently.
 
+![A limit order book (a snapshot from `hftlab`). Bids, the buy limit orders, rest below asks, the sell limit orders. The gap between the best bid and the best ask is the spread; the mid is halfway between.](figures/fig02_order_book.svg)
+
 ## 2.5 Prices and liquidity
 
 - **Bid** = best (highest) buy price in the book; **ask** (offer) = best (lowest) sell price.
@@ -95,10 +97,10 @@ $$F_{t,T} = S_t \, e^{(r-q)(T-t)}.$$
 
 | Contract | Underlying | Point value | Tick | Tick value | Expiries |
 |---|---|---|---|---|---|
-| **WIN** (mini Ibovespa) | Ibovespa | R$0.20 | 5 points | **R$1.00** | Even months, the Wednesday closest to the 15th |
-| **IND** (full Ibovespa) | Ibovespa | R$1.00 | 5 points | R$5.00 | same |
-| **WDO** (mini dollar) | US$10,000, quoted in R$ per US$1,000 | R$10.00 | 0.5 points | **R$5.00** | Monthly, first business day of the month |
-| **DOL** (full dollar) | US$50,000 | R$50.00 | 0.5 points | R$25.00 | same |
+| **WIN** (mini Ibovespa) | Ibovespa | R\$0.20 | 5 points | **R\$1.00** | Even months, the Wednesday closest to the 15th |
+| **IND** (full Ibovespa) | Ibovespa | R\$1.00 | 5 points | R\$5.00 | same |
+| **WDO** (mini dollar) | US\$10,000, quoted in R\$ per US\$1,000 | R\$10.00 | 0.5 points | **R\$5.00** | Monthly, first business day of the month |
+| **DOL** (full dollar) | US\$50,000 | R\$50.00 | 0.5 points | R\$25.00 | same |
 
 *(Verify current specifications on B3's product pages; they occasionally change.)*
 
@@ -108,11 +110,11 @@ $$F_{t,T} = S_t \, e^{(r-q)(T-t)}.$$
 
 You buy 2 WIN at 130,000 and sell them at 130,150 the same day.
 
-- Gain: 150 points × R$0.20 × 2 = **R$60.00** = 30 ticks × R$1 × 2.
-- B3 fees (placeholder R$0.25/contract/side): 4 × 0.25 = R$1.00.
-- Net: R$59.00. Day-trade tax at 20% on the month's net gains (Module 15).
+- Gain: 150 points × R\$0.20 × 2 = **R\$60.00** = 30 ticks × R\$1 × 2.
+- B3 fees (placeholder R\$0.25/contract/side): 4 × 0.25 = R\$1.00.
+- Net: R\$59.00. Day-trade tax at 20% on the month's net gains (Module 15).
 
-**Notional** of one WIN at 130,000 points: 130,000 × 0.20 = **R$26,000**. Brokers commonly ask only around R$100–200 of day-trade margin per WIN contract. That is leverage on the order of **100×** or more. A 1% move in the index (1,300 points) is R$260 per contract, more than the margin. Leverage is why retail day traders can lose more than their deposit, and why risk limits (Module 14) aren't optional.
+**Notional** of one WIN at 130,000 points: 130,000 × 0.20 = **R\$26,000**. Brokers commonly ask only around R\$100–200 of day-trade margin per WIN contract. That is leverage on the order of **100×** or more. A 1% move in the index (1,300 points) is R\$260 per contract, more than the margin. Leverage is why retail day traders can lose more than their deposit, and why risk limits (Module 14) aren't optional.
 
 ## 2.7 The martingale hypothesis, and what it leaves for HFT
 
@@ -145,15 +147,17 @@ bid = *compra / oferta de compra*; ask/offer = *venda / oferta de venda*; spread
 
 ## Problem set 2
 
-1. **Cost of carry.** Ibovespa spot = 130,000. The DI rate for the period is 12% p.a. (252-day basis), with 40 business days to expiry. Ignoring dividends, compute the fair price of the index future and the "basis" F − S in points and in R$ per WIN contract.
+1. **Cost of carry.** Ibovespa spot = 130,000. The DI rate for the period is 12% p.a. (252-day basis), with 40 business days to expiry. Ignoring dividends, compute the fair price of the index future and the "basis" F − S in points and in R\$ per WIN contract.
 2. **Arbitrage.** Suppose the future trades 300 points above your fair value from Problem 1. Describe the arbitrage trade, its cash flows, and two real-world frictions that could make it unprofitable.
-3. **Daily settlement.** You buy 1 WDO at 5,500.0 (R$/US$1000) on Monday. Settlement prices: Monday 5,520.0, Tuesday 5,490.5, Wednesday you close at 5,505.0. Compute each daily cash flow and verify the total equals the price change × point value.
-4. **Leverage and ruin.** You hold 10 WIN with R$2,000 of margin. Index volatility is 1.2% per day. Assuming normal returns, estimate the probability that a single day's loss exceeds your margin.
-5. **Spread cost.** A retail trader does 20 round trips per day in WIN with market orders, paying one tick of spread per round trip plus R$0.50 in fees, for 21 days. How much does the trader pay per month just in costs? What gross edge per round trip is needed to break even?
+3. **Daily settlement.** You buy 1 WDO at 5,500.0 (R\$/US\$1000) on Monday. Settlement prices: Monday 5,520.0, Tuesday 5,490.5, Wednesday you close at 5,505.0. Compute each daily cash flow and verify the total equals the price change × point value.
+4. **Leverage and ruin.** You hold 10 WIN with R\$2,000 of margin. Index volatility is 1.2% per day. Assuming normal returns, estimate the probability that a single day's loss exceeds your margin.
+5. **Spread cost.** A retail trader does 20 round trips per day in WIN with market orders, paying one tick of spread per round trip plus R\$0.50 in fees, for 21 days. How much does the trader pay per month just in costs? What gross edge per round trip is needed to break even?
 6. **Who trades with whom?** For each participant type in §2.8, say whether they are more likely to use limit or market orders, and why.
 7. ★ **Martingales and the bid–ask bounce.** Let the efficient price $m_t$ be a random walk, and let each trade print at $m_t + \tfrac{s}{2}\varepsilon_t$ with $\varepsilon_t = \pm 1$ i.i.d. equally likely. Show that consecutive trade-price changes have covariance $-s^2/4$. (This is Roll's model; Module 4 uses it to estimate spreads.)
 
 ## Lab 2 — contract arithmetic in code
+
+**Notebook:** [`notebooks/00_getting_started.ipynb`](../notebooks/00_getting_started.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 ```python
 from hftlab.brazil import WIN, WDO, IND, DOL, FeeModel, cost_summary
@@ -162,7 +166,7 @@ for c in (WIN, IND, WDO, DOL):
 print(cost_summary(WIN, FeeModel(b3_per_side=0.25)).notes)
 ```
 
-1. Write a function `pnl(contract, side, entry, exit, qty, fees)` returning net R$, and test it against the worked example.
+1. Write a function `pnl(contract, side, entry, exit, qty, fees)` returning net R\$, and test it against the worked example.
 2. Write a function `fair_future(spot, rate_aa, du)` and reproduce Problem 1.
 3. Using B3's current fee page for WIN, update `FeeModel` with today's real fee for your expected volume band. How many ticks per round trip must you earn to break even?
 
@@ -170,5 +174,5 @@ print(cost_summary(WIN, FeeModel(b3_per_side=0.25)).notes)
 
 - Trading across motives can create value; short-horizon speculation is zero-sum before costs and negative-sum after.
 - B3 is exchange + clearing + depository; you always trade through a broker; CVM regulates.
-- WIN: R$1 per tick; WDO: R$5 per tick. Leverage is extreme.
+- WIN: R\$1 per tick; WDO: R\$5 per tick. Leverage is extreme.
 - Prices are close to martingales; microstructure predictability is small and expensive to harvest.

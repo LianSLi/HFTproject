@@ -39,12 +39,14 @@
 
 `scripts/lab_backtest_bias.py` evaluates the same strategy (join the best bid and ask, 1 contract, inventory limit ±5) on the same 12 simulated markets, two ways:
 
-| Backtest | net R$/session | contracts |
+| Backtest | net R\$/session | contracts |
 |---|---|---|
 | **Naive replay**: touch = fill, no latency | **+213.0 ± 18.8** | 2,092 |
 | **True**: orders at the back of the FIFO queue, 0.5 ms latency | **−311.5 ± 27.4** | 754 |
 
 Same market, same strategy, **opposite sign**. The naive replay gets filled on trades that, in reality, would have been absorbed by the orders ahead of you, and those are mostly the *benign* fills. In reality you are filled when the whole queue is consumed, which is disproportionately when the price is about to move through you. If you remember one result from this course, make it this one.
+
+![The demonstration of §12.2: the same strategy on the same markets, evaluated by a naive replay and by a realistic queue simulation.](figures/fig12_backtest.svg)
 
 ## 12.3 Three ways to test, and how to combine them
 
@@ -93,12 +95,14 @@ Before trusting `hftlab` (or any simulator) for a question, check that it reprod
 
 1. **Queue arithmetic.** You join a bid level with 40 contracts displayed. Over the next seconds: 10 contracts trade at your price, 15 are cancelled (positions unknown), 5 more trade. Under the optimistic, pessimistic and proportional assumptions, how many contracts are ahead of you?
 2. **Touch-fill bias.** Explain, using the Module 7 queue picture, why the naive replay in §12.2 has *positive* P&L. Which fills does it get that the true agent doesn't, and what are their markouts likely to be?
-3. **t-statistics.** A strategy nets R$120/day with a daily standard deviation of R$400 over 60 days. Compute the annualized Sharpe and the t-statistic. You tried 50 variants to find it. Is it convincing?
+3. **t-statistics.** A strategy nets R\$120/day with a daily standard deviation of R\$400 over 60 days. Compute the annualized Sharpe and the t-statistic. You tried 50 variants to find it. Is it convincing?
 4. **Latency distribution.** Your measured order latency has median 3 ms and 99th percentile 25 ms. Why is modeling only the median dangerous for a market maker? Which events do the tail latencies coincide with?
 5. **Walk-forward design.** You have 120 trading days of recorded WIN data. Design a walk-forward protocol (window lengths, what is fitted when, what is reported) for calibrating GLFT's $\sigma, A, k$ and choosing $\gamma$.
 6. ★ **Deflated Sharpe.** Read Bailey & López de Prado (2014) and compute the expected maximum Sharpe ratio among $M$ independent strategies with true Sharpe 0, as a function of $M$ (approximation via extreme-value theory). Apply it to $M=50$ and 252 days of data.
 
 ## Lab 12
+
+**Notebook:** [`notebooks/12_backtest_bias.ipynb`](../notebooks/12_backtest_bias.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. Run `python scripts/lab_backtest_bias.py`. Then improve the naive replay step by step: (a) add queue position (join behind the displayed size at that moment; reduce by trades only); (b) add 1 ms of latency; (c) count cancellations as ahead of you with probability ½. After each step, how close are you to the TRUE result?
 2. **hftbacktest.** Install `hftbacktest` (`pip install hftbacktest`) and run its GLFT market-making tutorial on the sample data it provides. Identify where queue and latency models are configured and what happens when you switch to the most pessimistic ones.

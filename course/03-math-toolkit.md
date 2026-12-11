@@ -60,6 +60,8 @@ $$\bar\lambda = \frac{\mu}{1-n}.$$
 **Estimation.** Maximum likelihood with log-likelihood
 $\ell = \sum_i \log\lambda_{t_i} - \int_0^T \lambda_s\,ds$, which has closed form for exponential kernels via a recursion for $\sum_{j<i} e^{-\beta(t_i - t_j)}$.
 
+![A Poisson process and a Hawkes process with the same average rate. In the Hawkes process every event raises the intensity, which then decays at rate β, so events cluster as order flow does.](figures/fig03_hawkes.svg)
+
 ## 3.3 Brownian motion and Itô calculus
 
 The "efficient price" is usually modeled as $dS_t = \mu\,dt + \sigma\,dW_t$ (arithmetic Brownian motion, natural at intraday horizons, in ticks) or $dS_t/S_t = \mu\,dt + \sigma\,dW_t$ (geometric).

@@ -64,7 +64,7 @@ Liquidity providers exist because buyers and sellers don't arrive at the same ti
 | Quoted spread | $a - b$ (also relative: $(a-b)/m$) | Large-tick assets: almost always 1 tick |
 | Effective spread | $2d(p - m)$ | Includes trades inside the spread and walking the book |
 | Realized spread | $2d(p - m_{t+h})$ | What liquidity providers keep |
-| Depth | size at best (or within $k$ ticks) | Often in contracts or R$ |
+| Depth | size at best (or within $k$ ticks) | Often in contracts or R\$ |
 | Kyle's λ | slope of $\Delta p$ on signed flow | Price impact per unit |
 | Amihud ratio | average of $|r_t|/\text{Volume}_t$ (daily) | Cheap proxy for low-frequency studies |
 | Resiliency | speed at which spread/depth recover after a shock | Measured by impulse responses |
@@ -104,27 +104,31 @@ $$\text{P\&L} = \underbrace{\sum s_iq_i(m_{t_i}-p_i)}_{\text{spread capture}} + 
 
 Module 4 explained the second term; this module explained the third. `scripts/lab_pnl_decomposition.py` computes all three for each strategy. Typical results:
 
-| Strategy (per 30-min simulated session) | contracts | capture | adverse | inventory | P&L (ticks) | fees (R$) |
+| Strategy (per 30-min simulated session) | contracts | capture | adverse | inventory | P&L (ticks) | fees (R\$) |
 |---|---|---|---|---|---|---|
 | join_best | 747 | +385.8 | −385.8 | −150.2 | −150.2 | 186.8 |
 | GLFT, fair value = book mid | 90 | +95.1 | −176.6 | −21.6 | −103.1 | 22.6 |
 | GLFT, fair value = lead-market price | 36 | +22.3 | +2.7 | +15.5 | +40.5 | 9.1 |
 
-Read the first row slowly. The naive quoter captures 0.5 tick on every fill, but by one second later the mid has moved against it by **exactly** what it captured, on average. In a large-tick market, a back-of-queue passive fill happens when the price moves through you. Then its unhedged inventory loses more on top. Fees take another R$187.
+Read the first row slowly. The naive quoter captures 0.5 tick on every fill, but by one second later the mid has moved against it by **exactly** what it captured, on average. In a large-tick market, a back-of-queue passive fill happens when the price moves through you. Then its unhedged inventory loses more on top. Fees take another R\$187.
 
 ---
+
+![The P&L identity of §5.6 measured in `hftlab`. Joining the best bid and ask earns a large spread capture that adverse selection takes back entirely; fees and inventory make it a loss.](figures/fig05_pnl_decomposition.svg)
 
 ## Problem set 5
 
 1. Derive $r^b$ and $r^a$ (§5.1). For $s=26{,}000$ ticks, $\sigma=0.6$ ticks/√s, $\tau = 30$ s, $\gamma = 0.1$, compute the reservation bid and ask for $q\in\{-3,0,3\}$.
 2. **Mean reversion of inventory.** Suppose that with inventory $q$ your bid fills at rate $\lambda_b(q) = \lambda e^{-\kappa q}$ and your ask at $\lambda_a(q) = \lambda e^{\kappa q}$. Write the birth–death chain for $q$, find its stationary distribution, and show that $\mathrm{Var}(q)$ decreases in $\kappa$.
-3. **Square-root law.** WIN daily volatility is 1.2% at 130,000 points. A fund must buy 2% of daily volume over the day. Estimate the impact in points and in R$ per contract with $Y=0.8$. How does the total cost scale if the order doubles?
+3. **Square-root law.** WIN daily volatility is 1.2% at 130,000 points. A fund must buy 2% of daily volume over the day. Estimate the impact in points and in R\$ per contract with $Y=0.8$. How does the total cost scale if the order doubles?
 4. **Propagator.** Let $G(\ell) = G_0\ell^{-\beta}$ and $C(\ell)=c\,\ell^{-\gamma_\varepsilon}$. Show heuristically that prices are diffusive when $\beta = (1-\gamma_\varepsilon)/2$. (Hint: compute the variance of $p_t - p_0$ for large $t$.)
-5. **Amihud.** A day with |return| = 1% and volume R$5 billion, versus a day with |return| = 2% and volume R$2 billion: compute both Amihud ratios. What does it mean that the second is larger?
+5. **Amihud.** A day with |return| = 1% and volume R\$5 billion, versus a day with |return| = 2% and volume R\$2 billion: compute both Amihud ratios. What does it mean that the second is larger?
 6. **Queue position value.** A large-tick bid queue has 200 contracts. Market sell orders consume it at an average of 4 contracts/s; cancellations remove 2 contracts/s from random positions. You join at the back. Estimate (roughly) the expected time until your order is filled, assuming the price doesn't move first. Why is the answer misleading for a real market maker?
 7. ★ **Grossman–Miller.** Set up a two-period model with $M$ CARA market makers (risk aversion $\gamma$), an outside seller of $i$ units at $t=1$, and a final buyer at $t=2$ who absorbs the position at a price $p_2 = v + \varepsilon$ with $\varepsilon\sim N(0,\sigma^2)$. Derive the price concession at $t=1$ and its dependence on $M$.
 
 ## Lab 5
+
+**Notebook:** [`notebooks/05_pnl_decomposition.ipynb`](../notebooks/05_pnl_decomposition.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. Run `python scripts/lab_pnl_decomposition.py` and reproduce the table above. Then change $h$ (the horizon in `decompose`) to 0.1 s, 10 s and 60 s. How does the split between "adverse" and "inventory" change? Why does the total stay the same?
 2. In `scripts/run_experiments.py`, add GLFT rows with $\gamma\in\{0.01, 0.05, 0.2, 1, 5\}$ and plot average |inventory|, contracts traded and net P&L against $\gamma$. Identify the trade-off.

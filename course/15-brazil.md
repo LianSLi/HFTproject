@@ -53,12 +53,12 @@ For a WIN day trade by an individual, the components are:
 
 | Cost | Typical (placeholder; check current tables) |
 |---|---|
-| B3 fees (*emolumentos* + *taxa de registro*) | on the order of R$0.25 per contract per side in the first volume band (≈ R$0.50 per round trip), lower with B3's progressive day-trade reductions |
+| B3 fees (*emolumentos* + *taxa de registro*) | on the order of R\$0.25 per contract per side in the first volume band (≈ R\$0.50 per round trip), lower with B3's progressive day-trade reductions |
 | Brokerage (*corretagem*) | often zero for mini contracts at retail brokers; "zero brokerage" doesn't remove B3 fees |
 | Platform / market data | monthly subscription for professional platforms or depth data |
 | ISS | municipal tax on brokerage, when brokerage is charged |
 
-With WIN's tick worth R$1.00 and the spread usually 1 tick, **B3 fees for a small trader are about half the bid–ask spread per round trip**. That is the single most important number for a Brazilian retail market maker. `hftlab.brazil.cost_summary()` computes it:
+With WIN's tick worth R\$1.00 and the spread usually 1 tick, **B3 fees for a small trader are about half the bid–ask spread per round trip**. That is the single most important number for a Brazilian retail market maker. `hftlab.brazil.cost_summary()` computes it:
 
 ```
 A round trip in WIN costs R$0.50; one tick is worth R$1.00.
@@ -67,26 +67,28 @@ You must capture 0.50 ticks per round trip just to break even before taxes.
 
 **Fee sensitivity in `hftlab`** (`results/experiments.md`, section 4):
 
-| fee per side | GLFT (fair value = lead price) net R$/session | join_best net R$/session |
+| fee per side | GLFT (fair value = lead price) net R\$/session | join_best net R\$/session |
 |---|---|---|
-| R$0.00 | +33.8 | −113.3 |
-| R$0.10 | +29.7 | −189.4 |
-| R$0.25 | +23.7 | −303.5 |
-| R$0.50 | +13.5 | −493.7 |
+| R\$0.00 | +33.8 | −113.3 |
+| R\$0.10 | +29.7 | −189.4 |
+| R\$0.25 | +23.7 | −303.5 |
+| R\$0.50 | +13.5 | −493.7 |
 
 A selective strategy (few, good fills) is robust to fees. A high-volume, low-edge strategy is destroyed by them. Large professional participants pay much less per contract (volume tiers, programs), which is part of their structural advantage (Module 1).
+
+![Fee sensitivity from `results/experiments.md`: a low-turnover strategy survives higher fees; a high-turnover one is destroyed by them.](figures/fig15_fees.svg)
 
 ## 15.4 Taxes for individuals (as of late 2026)
 
 **Day trade** (opening and closing in the same day, on any B3 market: stocks, futures, options):
 
-- **Rate: 20%** on the month's **net** day-trade result (gains minus losses minus costs). There is **no exemption**; the R$20,000/month exemption applies only to *swing-trade sales of stocks*.
+- **Rate: 20%** on the month's **net** day-trade result (gains minus losses minus costs). There is **no exemption**; the R\$20,000/month exemption applies only to *swing-trade sales of stocks*.
 - **IRRF of 1%** ("dedo-duro") is withheld by the broker on each day's positive day-trade result. It's a prepayment, credited against the monthly tax.
 - **Losses** from day trade offset only day-trade gains, and are carried forward to later months without expiry.
-- **Payment:** you compute it yourself and pay a **DARF, code 6015**, by the last business day of the following month. Amounts under R$10 roll over to the next month.
+- **Payment:** you compute it yourself and pay a **DARF, code 6015**, by the last business day of the following month. Amounts under R\$10 roll over to the next month.
 - **Annual return:** month-by-month results are reported in the annual income tax return (DIRPF).
 
-**Swing trade** (positions held overnight): 15% on net gains, IRRF 0.005% on sales, separate loss pool. For stocks only, sales up to R$20,000 per month are exempt.
+**Swing trade** (positions held overnight): 15% on net gains, IRRF 0.005% on sales, separate loss pool. For stocks only, sales up to R\$20,000 per month are exempt.
 
 **Recent history.** In 2025 a provisional measure (MP 1.303/2025) proposed unifying rates on financial investments (including 17.5% for day trade) and quarterly assessment. It lapsed in Congress in October 2025 without becoming law, so the 20% monthly regime above remained. Tax reform proposals recur; **check the current rules every year**.
 
@@ -98,9 +100,9 @@ m = monthly_day_trade_tax([1000, -200, 500])   # three trading days
 # gross 1300, tax 260, IRRF withheld 15, DARF 245
 ```
 
-**The volatility trap.** Gains are taxed month by month, while losses only carry forward. A volatile strategy can therefore **lose money over a year and still have paid tax**. From `scripts/lab_tax.py` (WIN, 400 contracts/day, R$100/day in fees):
+**The volatility trap.** Gains are taxed month by month, while losses only carry forward. A volatile strategy can therefore **lose money over a year and still have paid tax**. From `scripts/lab_tax.py` (WIN, 400 contracts/day, R\$100/day in fees):
 
-| gross R$/day | sd R$/day | avg net pre-tax R$/yr | avg tax | P(losing year) | avg tax paid in losing years |
+| gross R\$/day | sd R\$/day | avg net pre-tax R\$/yr | avg tax | P(losing year) | avg tax paid in losing years |
 |---|---|---|---|---|---|
 | 90 | 300 | −2,832 | 387 | 73% | 202 |
 | 150 | 300 | 12,522 | 2,555 | 0% | 0 |
@@ -110,6 +112,8 @@ m = monthly_day_trade_tax([1000, -200, 500])   # three trading days
 (The carried-forward loss is still an asset if you keep trading profitably later; it's worthless if you stop.)
 
 **Crypto** has its own, recently changed rules for individuals (domestic vs. foreign exchanges, reporting obligations). If you use crypto markets as a training ground (Module 1, path 4), get specific advice.
+
+![One simulated year, 800 times, of a strategy with a R\$150/day edge and R\$1,500/day standard deviation, after B3 fees and monthly day-trade tax (`scripts/lab_tax.py`).](figures/fig15_tax.svg)
 
 ## 15.5 Conduct rules your algorithm can break by accident
 
@@ -135,13 +139,15 @@ Keep logs that explain *why* each order was sent. If BSM asks, you must be able 
 
 ## Problem set 15
 
-1. **Monthly tax.** Daily day-trade results (net of fees) for a month: +300, −150, +80, −500, +900, −50, +120 (R$). Carried-forward loss: R$400. Compute the IRRF withheld, the tax due, the DARF amount and the loss carried out. Check with `monthly_day_trade_tax`.
-2. **Break-even.** A strategy captures on average 0.7 ticks per round trip on WIN before fees. With fees of R$0.25/side, what is the net edge per round trip, and how many round trips per day are needed to make R$5,000/month after 20% tax?
+1. **Monthly tax.** Daily day-trade results (net of fees) for a month: +300, −150, +80, −500, +900, −50, +120 (R\$). Carried-forward loss: R\$400. Compute the IRRF withheld, the tax due, the DARF amount and the loss carried out. Check with `monthly_day_trade_tax`.
+2. **Break-even.** A strategy captures on average 0.7 ticks per round trip on WIN before fees. With fees of R\$0.25/side, what is the net edge per round trip, and how many round trips per day are needed to make R\$5,000/month after 20% tax?
 3. **Fee tiers.** Read B3's current day-trade reduction table for the index family. At what monthly volume does the per-contract fee fall meaningfully? What does that imply about who can run a high-volume, low-edge strategy profitably?
 4. **PF vs PJ.** List three non-tax differences between trading as an individual and as a company (access, risk, obligations).
 5. **Conduct.** Your market maker has a bug: after each fill it cancels and re-sends all orders 50 times in 10 ms. What conduct and operational problems does this create? Which limits from Module 14 would catch it?
 
 ## Lab 15
+
+**Notebook:** [`notebooks/15_costs_and_taxes.ipynb`](../notebooks/15_costs_and_taxes.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. Run `python scripts/lab_tax.py`. Change the strategy parameters to find the smallest daily gross edge that makes the after-tax result positive with probability 90% over a year.
 2. Update `hftlab/brazil.py` `FeeModel` defaults with today's real B3 fee for your expected volume band (cite the document version in a comment), and re-run `scripts/run_experiments.py --quick`.

@@ -38,7 +38,7 @@ class Summary:
 
     HEADER = ["strategy", "net R$/session (±se)", "gross R$", "fees R$",
               "% sessions > 0", "Sharpe/session", "contracts", "capture (ticks)",
-              "markout 1s", "markout 10s", "avg |inv|"]
+              "markout 1s", "markout 10s", "avg abs(inv)"]
 
 
 def summarize(name: str, results: list[SessionResult], tick_value: float) -> Summary:

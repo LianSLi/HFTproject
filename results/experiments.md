@@ -1,6 +1,6 @@
 # hftlab experiment results
 
-24 simulated 30-minute sessions per row (seeds 1000-1023). Prices in ticks; 1 tick = R$1.00 (WIN). Fees R$0.25/contract/side unless noted.
+24 simulated 30-minute sessions per row (seeds 1000-1023). Prices in ticks; 1 tick = R\$1.00 (WIN). Fees R\$0.25/contract/side unless noted.
 Simulated market: NOT calibrated to real B3 data. Read the numbers as illustrations of mechanisms.
 
 ## 1. Calibration (module 08 lab)
@@ -14,7 +14,7 @@ Simulated market: NOT calibrated to real B3 data. Read the numbers as illustrati
 
 ## 2. Strategy comparison, 1 ms round-trip latency (modules 08-09)
 
-| strategy | net R$/session (±se) | gross R$ | fees R$ | % sessions > 0 | Sharpe/session | contracts | capture (ticks) | markout 1s | markout 10s | avg |inv| |
+| strategy | net R\$/session (±se) | gross R\$ | fees R\$ | % sessions > 0 | Sharpe/session | contracts | capture (ticks) | markout 1s | markout 10s | avg abs(inv) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | join_best | -303.5 ± 14.0 | -113.3 | 190.2 | 0% | -4.42 | 761 | +0.52 | -0.02 | -0.13 | 2.5 |
 | GLFT γ=0.05 fair=[mid] | -118.7 ± 12.0 | -97.2 | 21.5 | 4% | -2.02 | 86 | +1.07 | -1.10 | -1.19 | 0.9 |
@@ -32,7 +32,7 @@ Simulated market: NOT calibrated to real B3 data. Read the numbers as illustrati
 
 Snipers react 0.8 ms + Exp(mean 1.5 ms) after the lead price moves.
 
-| strategy | net R$/session (±se) | gross R$ | fees R$ | % sessions > 0 | Sharpe/session | contracts | capture (ticks) | markout 1s | markout 10s | avg |inv| |
+| strategy | net R\$/session (±se) | gross R\$ | fees R\$ | % sessions > 0 | Sharpe/session | contracts | capture (ticks) | markout 1s | markout 10s | avg abs(inv) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | one-way 0.05 ms | 25.2 ± 5.7 | 35.0 | 9.8 | 79% | 0.90 | 39 | +0.56 | +0.79 | +1.04 | 0.5 |
 | one-way 0.25 ms | 20.4 ± 3.9 | 30.0 | 9.6 | 83% | 1.06 | 38 | +0.57 | +0.79 | +1.04 | 0.5 |
@@ -44,15 +44,15 @@ Snipers react 0.8 ms + Exp(mean 1.5 ms) after the lead price moves.
 
 ## 4. Fee sensitivity (module 15)
 
-| strategy | net R$/session (±se) | gross R$ | fees R$ | % sessions > 0 | Sharpe/session | contracts | capture (ticks) | markout 1s | markout 10s | avg |inv| |
+| strategy | net R\$/session (±se) | gross R\$ | fees R\$ | % sessions > 0 | Sharpe/session | contracts | capture (ticks) | markout 1s | markout 10s | avg abs(inv) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| fee R$0.00/side | 33.8 ± 4.4 | 33.8 | 0.0 | 96% | 1.58 | 40 | +0.58 | +0.66 | +0.93 | 0.5 |
-| join_best, fee R$0.00/side | -113.3 ± 14.2 | -113.3 | 0.0 | 0% | -1.62 | 761 | +0.52 | -0.02 | -0.13 | 2.5 |
-| fee R$0.10/side | 29.7 ± 4.3 | 33.8 | 4.0 | 96% | 1.41 | 40 | +0.58 | +0.66 | +0.93 | 0.5 |
-| join_best, fee R$0.10/side | -189.4 ± 14.1 | -113.3 | 76.1 | 0% | -2.74 | 761 | +0.52 | -0.02 | -0.13 | 2.5 |
-| fee R$0.25/side | 23.7 ± 4.2 | 33.8 | 10.1 | 92% | 1.14 | 40 | +0.58 | +0.66 | +0.93 | 0.5 |
-| join_best, fee R$0.25/side | -303.5 ± 14.0 | -113.3 | 190.2 | 0% | -4.42 | 761 | +0.52 | -0.02 | -0.13 | 2.5 |
-| fee R$0.50/side | 13.5 ± 4.2 | 33.8 | 20.2 | 71% | 0.66 | 40 | +0.58 | +0.66 | +0.93 | 0.5 |
-| join_best, fee R$0.50/side | -493.7 ± 13.9 | -113.3 | 380.4 | 0% | -7.24 | 761 | +0.52 | -0.02 | -0.13 | 2.5 |
+| fee R\$0.00/side | 33.8 ± 4.4 | 33.8 | 0.0 | 96% | 1.58 | 40 | +0.58 | +0.66 | +0.93 | 0.5 |
+| join_best, fee R\$0.00/side | -113.3 ± 14.2 | -113.3 | 0.0 | 0% | -1.62 | 761 | +0.52 | -0.02 | -0.13 | 2.5 |
+| fee R\$0.10/side | 29.7 ± 4.3 | 33.8 | 4.0 | 96% | 1.41 | 40 | +0.58 | +0.66 | +0.93 | 0.5 |
+| join_best, fee R\$0.10/side | -189.4 ± 14.1 | -113.3 | 76.1 | 0% | -2.74 | 761 | +0.52 | -0.02 | -0.13 | 2.5 |
+| fee R\$0.25/side | 23.7 ± 4.2 | 33.8 | 10.1 | 92% | 1.14 | 40 | +0.58 | +0.66 | +0.93 | 0.5 |
+| join_best, fee R\$0.25/side | -303.5 ± 14.0 | -113.3 | 190.2 | 0% | -4.42 | 761 | +0.52 | -0.02 | -0.13 | 2.5 |
+| fee R\$0.50/side | 13.5 ± 4.2 | 33.8 | 20.2 | 71% | 0.66 | 40 | +0.58 | +0.66 | +0.93 | 0.5 |
+| join_best, fee R\$0.50/side | -493.7 ± 13.9 | -113.3 | 380.4 | 0% | -7.24 | 761 | +0.52 | -0.02 | -0.13 | 2.5 |
 
 _Runtime: 491s._

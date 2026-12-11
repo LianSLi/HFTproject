@@ -43,6 +43,8 @@ At any time the book is two sets of **price levels**: bids (descending) and asks
 - a **closing call** for equities;
 - **volatility auctions**: when a price would move outside the allowed "tunnel" (*túnel de negociação / limites de oscilação*), trading switches to an auction. Your strategy must handle these state changes.
 
+![Price-time priority. Orders at the same price form a first-in-first-out queue; a new order waits behind everything already there.](figures/fig06_queue.svg)
+
 ## 6.2 Market data: levels, feeds and time
 
 | Level | Content | Typical use |
@@ -98,6 +100,8 @@ Gould et al. (2013) and BBDG ch. 4 document these, across markets:
 
 **What `hftlab` reproduces and what it doesn't.** It reproduces a 1-tick spread, deep queues, depletion-driven price changes, imbalance predictability and OFI linearity (Lab 9). It **doesn't** reproduce long memory of signs (noise market orders are i.i.d.), Hawkes clustering, intraday seasonality or volatility clustering. Lab 6 asks you to add one of them. Every simulator is wrong in specific ways; know which ways.
 
+![Two minutes of the `hftlab` market. Best bid and ask move in one-tick steps and follow the lead-market price V with a lag; that lag is what Modules 9 and 10 exploit.](figures/fig06_session.svg)
+
 ## 6.6 Data sources for Brazil
 
 | Source | What you get | Cost | Good for |
@@ -132,6 +136,8 @@ Gould et al. (2013) and BBDG ch. 4 document these, across markets:
 6. ★ **Look-ahead.** You backtest a strategy using exchange timestamps for both market data and your decisions. Your real feed latency is 3 ms. Give two concrete ways this inflates backtest P&L for a market-making strategy.
 
 ## Lab 6
+
+**Notebook:** [`notebooks/00_getting_started.ipynb`](../notebooks/00_getting_started.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. **Stylized facts in `hftlab`.** Run a session with `record_trades=True` and compute: (a) the spread distribution from `sim.sample_bid/sample_ask`; (b) the autocorrelation of trade signs at lags 1–50 (`sim.trades` rows are `(t, side, price, qty, mid_before)`); (c) the distribution of inter-trade times. Compare with §6.5.
 2. **Add long memory.** Modify the noise-trader process in `sim.py` so a "metaorder" arrives occasionally (rate 1/60 s) and then sends same-sign child market orders for a random duration. Re-measure the sign autocorrelation. What happens to the profitability of `join_best`? (Expect adverse selection to rise. Explain why.)

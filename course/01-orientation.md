@@ -76,12 +76,14 @@ Chague, De-Losso and Giovannetti (2019) used CVM data on **all individuals who s
 
 - **97% lost money**;
 - only about **1.1% earned more than the Brazilian minimum wage**, and only 0.5% more than a bank teller's starting salary;
-- the best individual earned about US$310 per day, with large risk;
+- the best individual earned about US\$310 per day, with large risk;
 - there was **no evidence of learning**: performance didn't improve with experience.
 
 A follow-up (Chague & Giovannetti, *Brazilian Review of Finance*, 2025) documents the surge of day trading during COVID-19, peaking around 100,000 active participants per day.
 
 This isn't a moral judgment. It's arithmetic you will be able to do yourself by Module 8. Short-horizon trading is close to **zero-sum before costs** and **negative-sum after costs** (B3 fees, brokerage, taxes, spreads). The winners of a negative-sum game are the participants with a structural advantage: speed, information, lower fees, better models, more capital. An individual with a home connection has none of these by default.
+
+![Outcomes of individuals who day-traded mini-index futures on B3 on 300 days or more (Chague, De-Losso & Giovannetti, 2019).](figures/fig01_outcomes.svg)
 
 ## 1.5 So how can this course make you money?
 
@@ -120,18 +122,22 @@ The capstone (Module 16) is designed so that the same project serves paths 1, 2 
 
 1. (Who pays?) For each of the four strategy families, name a specific counterparty type on B3 and explain in two sentences why that counterparty rationally accepts the trade.
 2. (Orders of magnitude) Light in optical fiber travels at about 2×10⁸ m/s. (a) What is the minimum one-way latency from Rio de Janeiro to B3's data center (≈ 400 km of fiber)? (b) From a home in São Paulo (≈ 40 km)? (c) Compare with B3's ~350 µs matching latency and with a colocated firm's ~5 µs tick-to-trade.
-3. (Negative-sum games) Suppose 100 traders each trade 200 WIN contracts per day. B3 fees are R$0.25 per contract per side. Gross of fees, the game is zero-sum. (a) What is the total daily transfer from traders to the exchange? (b) If 3 traders have a structural edge worth R$300/day each, taken equally from the other 97, what is the average daily result of the other 97?
+3. (Negative-sum games) Suppose 100 traders each trade 200 WIN contracts per day. B3 fees are R\$0.25 per contract per side. Gross of fees, the game is zero-sum. (a) What is the total daily transfer from traders to the exchange? (b) If 3 traders have a structural edge worth R\$300/day each, taken equally from the other 97, what is the average daily result of the other 97?
 4. Read Menkveld (2016), section on "HFT as market makers". Summarize in one paragraph how HFT affected bid–ask spreads and why the effect on *institutional* trading costs is debated.
 5. ★ Read Chague et al. (2019). Which selection effects might bias their 97% figure up or down? How would you design a test of "no learning"?
 
 ## Lab 1 — run the laboratory
 
 ```bash
-cd hft-brasil
+cd HFTproject
+python -m pip install -r requirements.txt # numpy, matplotlib, jupyter, pytest
 python -m pytest -q                       # all tests should pass
 python scripts/lab_tax.py                 # first look at costs and taxes
 python scripts/run_experiments.py --quick # first look at strategies (≈1 min)
+jupyter lab notebooks/                    # the labs, as notebooks
 ```
+
+The labs are **Jupyter notebooks** in `notebooks/`: each one recaps the theory, runs the experiment step by step with plots, and ends with exercises. Start with `00_getting_started.ipynb`, which builds an order book by hand and runs a simulated session. The `scripts/` folder holds the same experiments as plain scripts, for the command line.
 
 Open `results/experiments.md`. Don't try to understand everything yet. Note one thing: the naive strategy (`join_best`) loses money in essentially every session, even though it earns the spread on every fill. By the end of Module 8 you'll be able to explain exactly why.
 

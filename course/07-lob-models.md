@@ -85,6 +85,8 @@ A large bid queue and a small ask queue mean the next move is probably up. With 
 
 The **direction** is right, but the theory is far too confident. Why? In `hftlab`, prices move mainly because the *fundamental value* moves and snipers or re-centering liquidity providers wipe out a whole queue at once. Queue sizes are only weakly informative about that. In real large-tick markets the fit is usually much closer, because queue depletion through ordinary order flow is the main mechanism. Treat this as a lesson in model risk: the same statistic can be highly or weakly predictive depending on *why* prices move.
 
+![Queue imbalance and the direction of the next mid move in `hftlab`, against the two-queue diffusion formula of §7.4.](figures/fig07_queue_model.svg)
+
 ## 7.5 Queue-reactive models
 
 Huang, Lehalle and Rosenbaum (2015) let intensities **depend on the state**: the rates of limit orders, cancellations and market orders at each of the best few levels are functions of the queue sizes there. Calibrating these functions (non-parametrically) from data on large-tick stocks yields a Markov model that reproduces queue size distributions, price move statistics and the reaction of the book to orders. A "reference price" mechanism lets the whole book shift after a depletion with some probability, capturing information arrival. It is the natural simulator for testing **execution and market-making tactics on large-tick contracts** such as WIN and WDO.
@@ -117,6 +119,8 @@ Outcome 3 is the "winner's curse" of Module 4, and its probability grows with $n
 6. ★ **Value of queue position.** Combine Problem 5 with a competing exponential clock (rate $\nu$) for "the ask depletes and the price moves away". Compute the probability of being filled before the price moves away as a function of $n$, and discuss why a market maker might rationally pay for speed to be at small $n$.
 
 ## Lab 7
+
+**Notebook:** [`notebooks/07_queue_model.ipynb`](../notebooks/07_queue_model.ipynb) runs this lab step by step, with plots and exercises (open it with `jupyter lab` or in VS Code).
 
 1. Run `python scripts/lab_queue_model.py`. Then change `MarketParams` (in the script, pass `params=MarketParams(jump_rate=0, sigma=0.1)`) to make price moves less driven by the fundamental. Does the fit to $\frac2\pi\arctan(x/y)$ improve? Explain.
 2. **Fill probability vs queue position.** Instrument `hftlab/sim.py` to record `self.book.queue_ahead(oid)` when each agent order arrives. Run `JoinBest` and plot (a) fill probability and (b) 10-second markout against the initial position. Interpret with §7.7.

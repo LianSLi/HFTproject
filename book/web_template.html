@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HFT course for B3</title>
+<meta name="claude:search" content="A graduate course on high-frequency trading and market microstructure applied to Brazil's B3 exchange, in sixteen modules with derivations, figures, problem sets, solutions and an annotated bibliography. Readers follow a transit-map style route of the modules on a blue band, then read the course as one long journal-style page with typeset math and a contents sidebar. Similar to a university course reader or online textbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap hero-grid">
+    <h1>High-frequency trading and market microstructure, applied to B3</h1>
+    <div class="lede">
+      <p>A graduate course in sixteen modules, from zero economics to a capstone that tests on real B3 data whether a strategy can make money. Derivations, figures, problem sets with solutions, Python notebooks and a C++ order book.</p>
+      <p class="note">Educational material, not investment, tax or legal advice. 97% of people in Brazil who day-traded mini-index futures on 300 or more days lost money; Module 1 shows why, and the capstone is built so you find out cheaply whether you would be different.</p>
+    </div>
+  </div>
+</header>
+<nav class="band routeband" aria-label="Course map">
+  <div class="wrap"><div class="route">{{ROUTE}}</div></div>
+</nav>
+<div class="reader">
+  <nav class="toc" id="toc" aria-label="Contents">{{TOC}}</nav>
+  <main class="article">{{BODY}}</main>
+</div>
+<script>
+{
+  // Copy buttons above code blocks
+  for (const pre of document.querySelectorAll("pre")) {
+    const box = document.createElement("div");
+    box.className = "code";
+    pre.parentNode.insertBefore(box, pre);
+    box.appendChild(pre);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Copy";
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(pre.textContent); b.textContent = "Copied"; }
+      catch (e) { b.textContent = "Select text"; }
+      setTimeout(() => { b.textContent = "Copy"; }, 1600);
+    });
+    box.appendChild(b);
+  }
+  // Highlight the current section in the contents
+  const links = new Map([...document.querySelectorAll("#toc a")].map(a => [a.getAttribute("href").slice(1), a]));
+  const tocObserver = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      for (const a of links.values()) a.classList.remove("on");
+      const a = links.get(e.target.id);
+      if (a) {
+        a.classList.add("on");
+        if (window.innerWidth >= 1100) a.scrollIntoView({ block: "nearest" });
+      }
+    }
+  }, { rootMargin: "0px 0px -85% 0px" });
+  for (const s of document.querySelectorAll("section.mod")) tocObserver.observe(s);
+}
+</script>
+</body>
+</html>
